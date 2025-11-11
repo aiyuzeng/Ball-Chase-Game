@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://o1buuiemjclh"]
+
+[ext_resource type="Shader" uid="uid://53t0x802fj1" path="res://ball_chase/materials/outline_shader.gdshader" id="1_0kn12"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0kn12")
+shader_parameter/outline_color = Color(0.794607, 0.50065, 0.251217, 1)
+shader_parameter/outline_width = 0.0

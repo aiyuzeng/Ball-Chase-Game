@@ -1,0 +1,149 @@
+[gd_scene load_steps=20 format=3 uid="uid://cs5nwa2nxkrqm"]
+
+[ext_resource type="Script" uid="uid://644xr60be3bd" path="res://ball_chase/scripts/player.gd" id="1_ohokd"]
+[ext_resource type="PackedScene" uid="uid://dhljjpq65sgio" path="res://ball_chase/models/number-0.glb" id="2_1f47t"]
+[ext_resource type="PackedScene" uid="uid://uvmymbsfh6ii" path="res://ball_chase/models/number-2.glb" id="3_q8ihs"]
+[ext_resource type="Material" uid="uid://coxltq04endtr" path="res://ball_chase/materials/ball_ground_material.tres" id="4_q8ihs"]
+[ext_resource type="Material" uid="uid://bxggij1srtblb" path="res://ball_chase/materials/selectable_material.tres" id="5_osnhh"]
+[ext_resource type="Script" uid="uid://dif4e5lsh3ksq" path="res://ball_chase/scripts/selectable.gd" id="5_ru3dk"]
+[ext_resource type="Script" uid="uid://pnk5pnfokc3s" path="res://ball_chase/scripts/dog.gd" id="7_yrrj3"]
+[ext_resource type="PackedScene" uid="uid://clm8wb7kvix1k" path="res://ball_chase/models/animal-dog.glb" id="8_tr03m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_870dr"]
+sky_top_color = Color(0.160412, 0.450991, 0.774237, 1)
+sky_horizon_color = Color(0.767104, 0.911317, 0.903893, 1)
+ground_bottom_color = Color(0.2, 0.486275, 0.133333, 1)
+ground_horizon_color = Color(0.767104, 0.911317, 0.903893, 1)
+
+[sub_resource type="Sky" id="Sky_1f47t"]
+sky_material = SubResource("ProceduralSkyMaterial_870dr")
+
+[sub_resource type="Environment" id="Environment_q8ihs"]
+background_mode = 2
+sky = SubResource("Sky_1f47t")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_osnhh"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_osnhh"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ru3dk"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_3sua0"]
+vertices = PackedVector3Array(-0.847306, -0.68094, -0.75385, 0.152694, -0.68094, -0.75385, 0.152694, -0.68094, -8.25385, -1.09731, -0.68094, -0.00384998, -13.0973, -0.68094, -8.25385, -13.0973, -0.68094, -0.00384998, 0.902694, -0.68094, -0.75385, 1.15269, -0.68094, -0.00384998, 13.1527, -0.68094, -0.00384998, 13.1527, -0.68094, -8.25385, 0.152694, -0.68094, 8.24615, 0.152694, -0.68094, 0.74615, -0.847306, -0.68094, 0.74615, -13.0973, -0.68094, 8.24615, 0.902694, -0.68094, 0.74615, 13.1527, -0.68094, 8.24615)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 5), PackedInt32Array(2, 5, 4), PackedInt32Array(6, 1, 2), PackedInt32Array(6, 2, 7), PackedInt32Array(7, 2, 8), PackedInt32Array(8, 2, 9), PackedInt32Array(12, 11, 10), PackedInt32Array(12, 10, 3), PackedInt32Array(3, 10, 5), PackedInt32Array(5, 10, 13), PackedInt32Array(10, 11, 14), PackedInt32Array(14, 7, 10), PackedInt32Array(10, 7, 8), PackedInt32Array(10, 8, 15)]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1f47t"]
+size = Vector3(33.7851, 0.393677, 21.811)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1f47t"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ru3dk"]
+size = Vector3(1, 0.872345, 0.51062)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rhstg"]
+radius = 0.33822
+height = 1.23125
+
+[node name="BallChaseGame" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_q8ihs")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27294, 0)
+script = ExtResource("1_ohokd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_osnhh")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.124812, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55083, 0)
+target_position = Vector3(0, 0, -4)
+
+[node name="Pickupjoint" type="Generic6DOFJoint3D" parent="Player/Camera3D"]
+node_a = NodePath("../..")
+
+[node name="CameraRotator" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68293, 0)
+
+[node name="Ball" type="RigidBody3D" parent="." groups=["pickable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.589416, -0.839289, 1.94983)
+script = ExtResource("5_ru3dk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_osnhh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = ExtResource("5_osnhh")
+mesh = SubResource("SphereMesh_ru3dk")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_3sua0")
+
+[node name="Ground" type="StaticBody3D" parent="NavigationRegion3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Ground"]
+transform = Transform3D(0.803653, 0, 0, 0, 0.803653, 0, 0, 0, 0.803653, -0.0215582, -1.27275, 0.0269861)
+shape = SubResource("BoxShape3D_1f47t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Ground"]
+transform = Transform3D(27.1795, 0, 0, 0, 0.184915, 0, 0, 0, 17.5077, 0, -1.29346, 0)
+material_override = ExtResource("4_q8ihs")
+mesh = SubResource("BoxMesh_1f47t")
+
+[node name="Number" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.06777, -1.16917, -0.457215)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Number"]
+transform = Transform3D(0.877622, 0, 0, 0, 0.877622, 0, 0, 0, 0.877622, 0, 0.362797, -0.0261937)
+shape = SubResource("BoxShape3D_ru3dk")
+
+[node name="number-2" parent="NavigationRegion3D/Number" instance=ExtResource("3_q8ihs")]
+transform = Transform3D(-0.249815, -0.0206506, 1.2993, -0.00815071, 1.49049, 0, -0.290786, -0.0240374, -1.11623, 0, 0, 0)
+
+[node name="number-0" parent="NavigationRegion3D" instance=ExtResource("2_1f47t")]
+transform = Transform3D(-0.0255628, 0, 1.61063, 0, 1.63599, 0, -1.66225, 0, -0.0247727, 0.222235, -1.18493, -1.69988)
+
+[node name="Number2" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.44697, -1.20653, 3.3241)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Number2"]
+transform = Transform3D(0.877622, 0, 0, 0, 0.877622, 0, 0, 0, 0.877622, 0, 0.362797, -0.0261937)
+shape = SubResource("BoxShape3D_ru3dk")
+
+[node name="number-2" parent="NavigationRegion3D/Number2" instance=ExtResource("3_q8ihs")]
+transform = Transform3D(-0.249815, -0.0206506, 1.2993, -0.00815071, 1.49049, 0, -0.290786, -0.0240374, -1.11623, 0, 0, 0)
+
+[node name="Number3" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.43315, -1.1267, 1.74152)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Number3"]
+transform = Transform3D(0.877622, 0, 0, 0, 0.877622, 0, 0, 0, 0.877622, 0, 0.362797, -0.0261937)
+shape = SubResource("BoxShape3D_ru3dk")
+
+[node name="number-2" parent="NavigationRegion3D/Number3" instance=ExtResource("3_q8ihs")]
+transform = Transform3D(-0.249815, -0.0206506, 1.2993, -0.00815071, 1.49049, 0, -0.290786, -0.0240374, -1.11623, 0, 0, 0)
+
+[node name="Dog" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66665, -0.431766, 2.57368)
+script = ExtResource("7_yrrj3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dog"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42251, 0)
+shape = SubResource("CapsuleShape3D_rhstg")
+
+[node name="animal-dog2" parent="Dog" instance=ExtResource("8_tr03m")]
+transform = Transform3D(-0.0690424, 0.0234239, -1.3976, 0.0561541, 1.46777, 0.016897, 0.996032, -0.0811257, -0.097831, 0, -0.853648, 0)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Dog"]
